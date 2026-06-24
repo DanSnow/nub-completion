@@ -63,6 +63,7 @@ cmd "run" {
   help "run a package.json script (workspace-aware)"
   alias "r"
   arg "<script>" help="script name from package.json"
+  complete "script" run="jq -r '.scripts | keys[]' package.json 2>/dev/null"
 }
 
 cmd "exec" {
